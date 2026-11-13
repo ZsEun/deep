@@ -3,7 +3,7 @@ layout: post
 title:  "萧红的《生死场》和《商事街》"
 date:   2026-08-02
 categories: [读书]
-featured: false
+featured: true
 draft: false
 ---
 

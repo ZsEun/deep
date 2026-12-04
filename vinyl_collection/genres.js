@@ -1,9 +1,21 @@
 const selector = document.querySelector('#genre');
 const buttons = document.querySelectorAll('.tags button');
+const collectionOrder = [
+  'back-to-black',
+  'whos-next',
+  'reality-effect',
+  'confessions-ii',
+  'god-does-like-ugly',
+  'hamilton-10-shots',
+  'november-scorpio',
+  'xg-the-core',
+  'the-fame',
+  'twice-seoul-live'
+];
 const albums = Array.from(document.querySelectorAll('article'), element => ({
   element,
   genres: Array.from(element.querySelectorAll('.tags li'), tag => tag.textContent)
-}));
+})).sort((a, b) => collectionOrder.indexOf(a.element.id) - collectionOrder.indexOf(b.element.id));
 const genres = new Set(albums.flatMap(album => album.genres));
 for (const genre of [...genres].sort()) {
   selector.add(new Option(genre, genre));

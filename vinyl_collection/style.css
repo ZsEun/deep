@@ -30,3 +30,33 @@ article { background-color: white; }
 .whos-next-product img { position: absolute; height: 96%; width: auto; max-height: none; top: 2%; }
 .whos-next-product .who-disc { right: 1%; clip-path: ellipse(49.5% 49.4% at 50% 50%); }
 .whos-next-product .who-jacket { left: 1%; }
+
+@media (min-width: 900px) {
+  header { margin-inline: 3vw; }
+  main { width: min(94vw, 1400px); }
+  article {
+    grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(2rem, 4vw, 5rem);
+    row-gap: 1.25rem;
+    align-items: start;
+  }
+  article > img,
+  article > .whos-next-product {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  article > img { max-height: min(70vh, 620px); }
+  article > .tags {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  article > iframe {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 450px;
+    height: min(70vh, 620px);
+  }
+}

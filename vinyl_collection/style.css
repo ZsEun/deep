@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: white; color: #131313; }
+header { margin: 0 5vw; padding: 1.8rem 0 1.2rem; border-bottom: 1px solid #ddd; }
+h1 { margin: 0; font: 400 clamp(2.3rem, 5.6vw, 6rem)/1 "Bodoni MT", Didot, "Times New Roman", serif; letter-spacing: -.075em; }
+main { width: min(90%, 650px); margin: clamp(1.6rem, 4vw, 4rem) auto 3rem; }
+article { display: grid; justify-items: center; gap: clamp(1.3rem, 3vw, 2.4rem); }
+img { display: block; max-width: 100%; width: auto; max-height: 48vh; object-fit: contain; }
+iframe { display: block; width: 100%; height: 450px; border: 0; }
+article:not([hidden]) ~ article:not([hidden]) { margin-top: clamp(3rem, 7vw, 6rem); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; }
+.filter, .tags { font: .875rem/1.4 Arial, sans-serif; }
+.filter { display: inline-flex; align-items: center; gap: .65rem; }
+.filter select { padding: .65rem .7rem; border: 1px solid #bbb; border-radius: 0; color: inherit; background: white; font: inherit; cursor: pointer; }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem; }
+.tags button { font: inherit; color: #171717; background: white; min-height: 36px; cursor: pointer; padding: .22rem .7rem; border: 1px solid #ccc; border-radius: 2rem; }
+[hidden] { display: none !important; }
+article { background-color: white; }
+.clip-defs { position: absolute; pointer-events: none; }
+.xg-cutout { clip-path: url(#xg-sleeve-and-disc); }
+#god-does-like-ugly img { clip-path: polygon(3.111% 4.194%, 64.074% 4.839%, 64.074% 7.935%, 64.553% 8.293%, 65.813% 7.683%, 67.089% 7.188%, 68.378% 6.812%, 69.676% 6.553%, 70.981% 6.414%, 72.288% 6.394%, 73.593% 6.493%, 74.894% 6.712%, 76.187% 7.050%, 77.467% 7.505%, 78.733% 8.077%, 79.979% 8.763%, 81.203% 9.563%, 82.402% 10.473%, 83.571% 11.492%, 84.709% 12.616%, 85.811% 13.843%, 86.875% 15.169%, 87.898% 16.591%, 88.877% 18.104%, 89.809% 19.704%, 90.692% 21.387%, 91.523% 23.149%, 92.300% 24.985%, 93.022% 26.889%, 93.685% 28.856%, 94.288% 30.881%, 94.830% 32.959%, 95.309% 35.084%, 95.724% 37.249%, 96.073% 39.449%, 96.356% 41.678%, 96.572% 43.930%, 96.720% 46.199%, 96.800% 48.478%, 96.811% 50.761%, 96.754% 53.042%, 96.629% 55.315%, 96.436% 57.573%, 96.175% 59.811%, 95.848% 62.021%, 95.455% 64.199%, 94.997% 66.338%, 94.476% 68.432%, 93.893% 70.475%, 93.249% 72.462%, 92.547% 74.388%, 91.788% 76.247%, 90.975% 78.034%, 90.109% 79.744%, 89.193% 81.372%, 88.229% 82.915%, 87.221% 84.367%, 86.170% 85.726%, 85.080% 86.986%, 83.954% 88.145%, 82.795% 89.199%, 81.606% 90.146%, 80.390% 90.983%, 79.150% 91.707%, 77.891% 92.317%, 76.615% 92.812%, 75.326% 93.188%, 74.028% 93.447%, 72.723% 93.586%, 71.416% 93.606%, 70.111% 93.507%, 68.810% 93.288%, 67.517% 92.950%, 66.236% 92.495%, 64.971% 91.923%, 64.074% 91.935%, 64.074% 94.516%, 3.111% 94.516%); }
+#november-scorpio img { clip-path: polygon(3.098% 4.778%, 66.980% 4.778%, 66.980% 8.389%, 67.176% 8.444%, 68.724% 8.502%, 70.267% 8.675%, 71.802% 8.963%, 73.324% 9.365%, 74.829% 9.879%, 76.314% 10.506%, 77.773% 11.241%, 79.203% 12.085%, 80.600% 13.034%, 81.961% 14.086%, 83.281% 15.238%, 84.556% 16.487%, 85.785% 17.829%, 86.962% 19.261%, 88.085% 20.779%, 89.150% 22.378%, 90.156% 24.054%, 91.098% 25.803%, 91.975% 27.620%, 92.784% 29.500%, 93.522% 31.438%, 94.189% 33.427%, 94.781% 35.464%, 95.298% 37.543%, 95.738% 39.656%, 96.099% 41.800%, 96.381% 43.968%, 96.583% 46.154%, 96.705% 48.352%, 96.745% 50.556%, 96.705% 52.759%, 96.583% 54.957%, 96.381% 57.143%, 96.099% 59.311%, 95.738% 61.455%, 95.298% 63.569%, 94.781% 65.647%, 94.189% 67.684%, 93.522% 69.674%, 92.784% 71.611%, 91.975% 73.491%, 91.098% 75.308%, 90.156% 77.057%, 89.150% 78.733%, 88.085% 80.333%, 86.962% 81.850%, 85.785% 83.282%, 84.556% 84.624%, 83.281% 85.873%, 81.961% 87.025%, 80.600% 88.077%, 79.203% 89.026%, 77.773% 89.870%, 76.314% 90.606%, 74.829% 91.232%, 73.324% 91.746%, 71.802% 92.148%, 70.267% 92.436%, 68.724% 92.609%, 67.176% 92.667%, 66.980% 95.000%, 3.098% 95.000%); }
+
+.tags button[aria-pressed="true"] { background: #171717; border-color: #171717; color: white; }
+.tags button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.controls select { max-width: 100%; }
+
+.whos-next-product { position: relative; width: min(100%, 68vh); aspect-ratio: 1.55; background: white; }
+.whos-next-product img { position: absolute; height: 96%; width: auto; max-height: none; top: 2%; }
+.whos-next-product .who-disc { right: 1%; clip-path: ellipse(49.5% 49.4% at 50% 50%); }
+.whos-next-product .who-jacket { left: 1%; }

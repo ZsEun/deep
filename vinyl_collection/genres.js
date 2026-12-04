@@ -56,7 +56,9 @@ function sortAlbums() {
   if (mode === 'featured') {
     const score = element => Number(element.dataset.albumStreams ?? element.dataset.monthlyListeners ?? 0);
     ordered.sort((a, b) => score(b) - score(a));
-  } else if (mode !== 'collection') {
+  } else if (mode === 'collection-newest') {
+    ordered.reverse();
+  } else {
     const byDate = mode === 'oldest' || mode === 'newest';
     const field = byDate ? 'release' : mode;
     ordered.sort((a, b) => {

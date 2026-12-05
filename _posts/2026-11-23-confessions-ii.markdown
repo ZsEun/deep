@@ -5,7 +5,7 @@ date:   2026-11-23
 categories: [音乐]
 featured: false
 draft: false
-self: true
+self: false
 ---
 
 我们为什么越来越孤独？为什么又重新渴望线下共同体？

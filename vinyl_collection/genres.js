@@ -10,7 +10,11 @@ const collectionOrder = [
   'november-scorpio',
   'xg-the-core',
   'the-fame',
-  'twice-seoul-live'
+  'twice-seoul-live',
+  'europiana',
+  'abbey-road-50',
+  'water-the-flowers',
+  'hopeless-fountain-kingdom'
 ];
 const albums = Array.from(document.querySelectorAll('article'), element => ({
   element,

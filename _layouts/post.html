@@ -60,27 +60,6 @@ layout: base
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <!-- End Bottom-left block -->
 
-
-  {% assign primary_category = page.categories | first %}
-  {% if primary_category %}
-    {% assign related_posts = site.categories[primary_category] | where_exp: "post", "post.url != page.url" %}
-    {% if related_posts.size > 0 %}
-    <section class="related-posts" style="margin-top:2.5em;">
-      <h3>More similar posts</h3>
-      <ul>
-        {% for post in related_posts limit:3 %}
-          <li>
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            <small style="color:#777;">({{ post.date | date: date_format }})</small>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-  {% endif %}
-
-
-
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}
   {%- endif -%}

@@ -14,7 +14,11 @@ const collectionOrder = [
   'europiana',
   'abbey-road-50',
   'water-the-flowers',
-  'hopeless-fountain-kingdom'
+  'hopeless-fountain-kingdom',
+  'currents',
+  'hit-me-hard-and-soft',
+  'born-this-way',
+  'mayhem-088'
 ];
 const albums = Array.from(document.querySelectorAll('article'), element => ({
   element,

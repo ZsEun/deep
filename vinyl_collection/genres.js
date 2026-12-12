@@ -20,10 +20,11 @@ const collectionOrder = [
   'born-this-way',
   'mayhem-088'
 ];
+const collectionRank = new Map(collectionOrder.map((id, index) => [id, index]));
 const albums = Array.from(document.querySelectorAll('article'), element => ({
   element,
   genres: Array.from(element.querySelectorAll('.tags li'), tag => tag.textContent)
-})).sort((a, b) => collectionOrder.indexOf(a.element.id) - collectionOrder.indexOf(b.element.id));
+})).sort((a, b) => (collectionRank.get(a.element.id) ?? Infinity) - (collectionRank.get(b.element.id) ?? Infinity));
 const genres = new Set(albums.flatMap(album => album.genres));
 for (const genre of [...genres].sort()) {
   selector.add(new Option(genre, genre));
@@ -58,20 +59,35 @@ const sortSelector = document.querySelector('#sort');
 const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true, ignorePunctuation: true });
 const collection = document.querySelector('main');
 
+function compareText(a, b) {
+  return collator.compare(a, b);
+}
+
+function compareArtistAndTitle(a, b) {
+  return compareText(a.dataset.artist, b.dataset.artist)
+    || compareText(a.dataset.title, b.dataset.title)
+    || compareText(a.id, b.id);
+}
+
+function compareCollection(a, b, newestFirst = false) {
+  const comparison = (collectionRank.get(a.id) ?? Infinity) - (collectionRank.get(b.id) ?? Infinity);
+  return newestFirst ? -comparison : comparison;
+}
+
 function sortAlbums() {
   const mode = sortSelector.value;
   const ordered = albums.map(album => album.element);
   if (mode === 'featured') {
     const score = element => Number(element.dataset.albumStreams ?? element.dataset.monthlyListeners ?? 0);
-    ordered.sort((a, b) => score(b) - score(a));
+    ordered.sort((a, b) => score(b) - score(a) || compareArtistAndTitle(a, b));
   } else if (mode === 'collection-newest') {
-    ordered.reverse();
+    ordered.sort((a, b) => compareCollection(a, b, true));
+  } else if (mode === 'artist') {
+    ordered.sort(compareArtistAndTitle);
   } else {
-    const byDate = mode === 'oldest' || mode === 'newest';
-    const field = byDate ? 'release' : mode;
     ordered.sort((a, b) => {
-      const comparison = collator.compare(a.dataset[field], b.dataset[field]);
-      return mode === 'newest' ? -comparison : comparison;
+      const comparison = Date.parse(a.dataset.release) - Date.parse(b.dataset.release);
+      return (mode === 'newest' ? -comparison : comparison) || compareArtistAndTitle(a, b);
     });
   }
   ordered.forEach((album, index) => {

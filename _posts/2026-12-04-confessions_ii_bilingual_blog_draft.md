@@ -5,10 +5,8 @@ date: 2026-12-04
 categories: [音乐]
 featured: false
 draft: false
-self: true
+self: false
 ---
-
-# The Night Is Kind: Madonna, the Dance Floor, and the Past We Cannot Leave Behind
 
 *On loneliness, collective joy, and what it means for a pop star devoted to reinvention to look back.*
 

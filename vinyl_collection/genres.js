@@ -18,7 +18,11 @@ const collectionOrder = [
   'currents',
   'hit-me-hard-and-soft',
   'born-this-way',
-  'mayhem-088'
+  'mayhem-088',
+  'picture-book',
+  '2001-movie-themes',
+  'live-adventures',
+  'goldberg-variations'
 ];
 const collectionRank = new Map(collectionOrder.map((id, index) => [id, index]));
 const albums = Array.from(document.querySelectorAll('article'), element => ({

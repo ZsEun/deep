@@ -31,6 +31,31 @@ article { background-color: white; }
 .whos-next-product .who-disc { right: 1%; clip-path: ellipse(49.5% 49.4% at 50% 50%); }
 .whos-next-product .who-jacket { left: 1%; }
 
+.vinyl-product { position: relative; width: min(100%, 68vh); aspect-ratio: 1.55; background: white; }
+.vinyl-product .vinyl-disc {
+  position: absolute;
+  top: 3%;
+  right: 1%;
+  height: 94%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #ddd 0 3.2%, #202020 3.4% 12%, transparent 12.2%),
+    repeating-radial-gradient(circle at center, #191919 0 2px, #303030 3px 4px, #141414 5px 7px);
+  box-shadow: inset -12px -8px 28px #0008, inset 8px 7px 22px #fff2;
+}
+.vinyl-product .vinyl-jacket {
+  position: absolute;
+  z-index: 1;
+  top: 3%;
+  left: 1%;
+  width: auto;
+  height: 94%;
+  max-height: none;
+  object-fit: cover;
+  box-shadow: 0 1px 3px #0002;
+}
+
 @media (min-width: 900px) {
   header { margin-inline: 3vw; }
   main { width: min(94vw, 1400px); }
@@ -42,7 +67,8 @@ article { background-color: white; }
     align-items: start;
   }
   article > img,
-  article > .whos-next-product {
+  article > .whos-next-product,
+  article > .vinyl-product {
     grid-column: 1;
     grid-row: 1;
     justify-self: center;

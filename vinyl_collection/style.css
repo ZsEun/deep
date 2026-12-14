@@ -12,7 +12,9 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
 .filter { display: inline-flex; align-items: center; gap: .65rem; }
 .filter select { padding: .65rem .7rem; border: 1px solid #bbb; border-radius: 0; color: inherit; background: white; font: inherit; cursor: pointer; }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem; }
-.tags button { font: inherit; color: #171717; background: white; min-height: 36px; cursor: pointer; padding: .22rem .7rem; border: 1px solid #ccc; border-radius: 2rem; }
+.tags button, .tags .year { font: inherit; color: #171717; background: white; min-height: 36px; padding: .22rem .7rem; border: 1px solid #ccc; border-radius: 2rem; }
+.tags button { cursor: pointer; }
+.tags .year { display: inline-flex; align-items: center; }
 [hidden] { display: none !important; }
 article { background-color: white; }
 .clip-defs { position: absolute; pointer-events: none; }

@@ -22,7 +22,8 @@ const collectionOrder = [
   'picture-book',
   '2001-movie-themes',
   'live-adventures',
-  'goldberg-variations'
+  'goldberg-variations',
+  'celebration'
 ];
 const collectionRank = new Map(collectionOrder.map((id, index) => [id, index]));
 const albums = Array.from(document.querySelectorAll('article'), element => ({

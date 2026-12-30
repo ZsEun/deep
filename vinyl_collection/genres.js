@@ -18,12 +18,18 @@ const collectionOrder = [
   'currents',
   'hit-me-hard-and-soft',
   'born-this-way',
-  'mayhem-088'
+  'mayhem-088',
+  'picture-book',
+  '2001-movie-themes',
+  'live-adventures',
+  'goldberg-variations',
+  'celebration',
+  'this-years-model'
 ];
 const collectionRank = new Map(collectionOrder.map((id, index) => [id, index]));
 const albums = Array.from(document.querySelectorAll('article'), element => ({
   element,
-  genres: Array.from(element.querySelectorAll('.tags li'), tag => tag.textContent)
+  genres: Array.from(element.querySelectorAll('.tags button'), tag => tag.textContent)
 })).sort((a, b) => (collectionRank.get(a.element.id) ?? Infinity) - (collectionRank.get(b.element.id) ?? Infinity));
 const genres = new Set(albums.flatMap(album => album.genres));
 for (const genre of [...genres].sort()) {

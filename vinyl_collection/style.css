@@ -33,6 +33,15 @@ article { background-color: white; }
 .whos-next-product .who-disc { right: 1%; clip-path: ellipse(49.5% 49.4% at 50% 50%); }
 .whos-next-product .who-jacket { left: 1%; }
 
+/* The LP sits off-center in the shop photo. Keep only the disc in view. */
+#this-years-model .whos-next-product { overflow: hidden; }
+#this-years-model .who-disc {
+  height: 108%;
+  top: -6.3%;
+  right: -1.75%;
+  clip-path: circle(44.05% at 52.05% 52.1%);
+}
+
 .vinyl-product { position: relative; width: min(100%, 68vh); aspect-ratio: 1.55; background: white; }
 .vinyl-product .vinyl-disc {
   position: absolute;
